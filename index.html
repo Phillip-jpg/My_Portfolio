@@ -179,7 +179,7 @@ header .wrap { height: 100%; display: flex; align-items: center; gap: 8px; }
 /* ---------- Projects ---------- */
 .top { display: grid; gap: 14px; margin-bottom: clamp(36px, 5vw, 60px); }
 .top p { color: var(--muted); font-size: 19px; max-width: 36em; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 5vw, 72px) clamp(20px, 2.6vw, 36px); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
 .art {
   position: relative; display: flex; justify-content: center; gap: 6%; width: 100%; aspect-ratio: 4 / 3; padding: 9% 8% 0;
   border: 0; border-radius: 22px; overflow: hidden; background: var(--tint);
@@ -192,29 +192,41 @@ header .wrap { height: 100%; display: flex; align-items: center; gap: 8px; }
 .art img + img { transform: translateY(9%); }
 .art:hover img { transform: translateY(-3%); }
 .art:hover img + img { transform: translateY(5%); }
-.card h3 { margin: 24px 0 10px; font-size: 27px; }
-.card p { color: var(--muted); max-width: 34em; }
-.card .tech { margin-top: 12px; font-size: 15px; font-weight: 500; color: var(--ink); }
-.links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; }
-.links a, .links button {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none;
-  color: var(--blue); font-weight: 600; text-decoration: none;
-}
-.links a:hover, .links button:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.card { display: flex; flex-direction: column; padding: clamp(12px, 1.1vw, 16px); border: 1px solid var(--line); border-radius: 28px; background: var(--card); transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease); }
+.card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--g) 50%, transparent); box-shadow: 0 22px 48px light-dark(rgb(20 29 63 / .11), rgb(0 0 0 / .4)); }
+.card > div { display: flex; flex-direction: column; flex: 1; padding: clamp(20px, 2vw, 28px) clamp(8px, 1.2vw, 18px) clamp(8px, 1vw, 14px); }
+.card h3 { margin-bottom: 10px; font-size: 27px; }
+.card p { color: var(--muted); max-width: 36em; }
+.card .tags { margin: 18px 0 24px; }
+.card .tags li { background: var(--soft); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.links .btn { min-height: 46px; padding: 0 18px; font-size: 16px; }
+/* each group has its own quiet tint */
+.systems { --g: light-dark(#2746c7, #9db0ff); --gt: var(--tint); }
+.websites { --g: light-dark(#0d6a62, #7fd6c9); --gt: light-dark(#d9e9e6, #1f3533); }
+.games { --g: light-dark(#5a3ea6, #c0aef5); --gt: light-dark(#e5dff2, #2d2742); }
+.grid .art { background: radial-gradient(75% 80% at 50% 100%, color-mix(in srgb, var(--g) 16%, transparent), transparent), var(--gt); }
 .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .jump a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-weight: 600; text-decoration: none; transition: background-color .3s, color .3s, border-color .3s; }
 .jump a:hover { background: var(--blue); border-color: var(--blue); color: var(--card); }
 .sub { scroll-margin-top: 28px; margin-top: clamp(64px, 8vw, 112px); }
 .top:not(.sub) + .sub { margin-top: 0; }
-.sub h2 { font-size: clamp(30px, 3.4vw, 44px); }
+.sub { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 22px; margin-bottom: clamp(24px, 3vw, 36px); }
+.sub h2 { font-size: clamp(28px, 3.2vw, 42px); }
+.sub div p { margin-top: 8px; }
+.sub .ic { width: 68px; height: 68px; margin: 0; border-radius: 20px; background: var(--gt); color: var(--g); }
+.sub .ic svg { width: 34px; height: 34px; }
+.sub .count { padding: 7px 17px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 600; }
 .also { margin-top: clamp(48px, 6vw, 72px); padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
 
-.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 clamp(24px, 4vw, 56px); align-items: center; }
-.wide .art { aspect-ratio: 16 / 10; gap: 4%; padding: 6% 6% 0; }
+.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 clamp(12px, 2vw, 28px); align-items: center; }
+.wide .links { margin-top: 0; }
+.wide .art { aspect-ratio: 16 / 10; gap: 4%; padding: 6% 6% 0; align-self: stretch; }
+.wide > div { justify-content: center; }
 .wide .art img { width: 29%; }
-.wide .art img:nth-child(3) { transform: translateY(18%); }
-.wide .art:hover img:nth-child(3) { transform: translateY(13%); }
-.wide h3 { margin-top: 0; font-size: clamp(27px, 2.8vw, 36px); }
+.wide .art img:nth-last-child(1) { transform: translateY(18%); }
+.wide .art:hover img:nth-last-child(1) { transform: translateY(13%); }
+.wide h3 { font-size: clamp(27px, 2.8vw, 36px); }
 
 /* ---------- Section colours ---------- */
 #projects, #skills { background: var(--soft); }
@@ -336,6 +348,10 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
   .about { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap { --h: clamp(520px, 100svh - var(--head), 640px); }
 }
+@media (max-width: 960px) {
+  .wide { display: flex; align-items: stretch; }
+  .wide .art { aspect-ratio: 2 / 1; align-self: auto; }
+}
 @media (max-width: 700px) {
   :root { --head: 64px; }
   .hero .wrap { height: auto; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 36px; }
@@ -343,8 +359,11 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
   .acts .btn { flex: 1 1 auto; }
   .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot > :first-child { grid-column: 1 / -1; }
-  .wide { display: block; }
-  .wide h3 { margin-top: 24px; }
+  .links .btn { flex: 1 1 auto; }
+  .sub { grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; }
+  .sub .ic { width: 56px; height: 56px; border-radius: 17px; align-self: start; }
+  .sub .ic svg { width: 28px; height: 28px; }
+  .sub .count { display: none; }
   .wide .art { aspect-ratio: 4 / 3; }
   .biz, .prods { grid-template-columns: minmax(0, 1fr); }
   .pitch, .can { grid-template-columns: minmax(0, 1fr); }
@@ -499,11 +518,15 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
         <nav class="jump" aria-label="Project groups"><a href="#systems">Systems</a><a href="#websites">Websites</a><a href="#games">Game development</a></nav>
       </div>
 
-      <div class="top sub" id="systems">
-        <h2>Systems</h2>
-        <p>Platforms and business systems I have built or worked on.</p>
+      <div class="top sub systems" id="systems">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M3 9h18M9 9v11.500M12.500 13h5M12.500 16.500h3"/></svg></span>
+        <div>
+          <h2>Systems</h2>
+          <p>Platforms and business systems I have built or worked on.</p>
+        </div>
+        <p class="count">5 systems</p>
       </div>
-      <div class="grid">
+      <div class="grid systems">
 
         <article class="card wide" data-name="Beauty Galore Aesthetics" data-shots="BeautyGalore1.jpg|BeautyGalore2.jpg|BeautyGalore3.jpg">
           <button class="art" type="button" aria-label="View Beauty Galore Aesthetics screenshots">
@@ -512,8 +535,8 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <div>
             <h3>Beauty Galore Aesthetics</h3>
             <p>An online booking system for a beauty studio in Gqeberha. Clients browse services and prices, pick an open date and time, and send a booking request that the studio confirms on WhatsApp.</p>
-            <p class="tech">React, Online booking</p>
-            <div class="links"><a href="https://beauty-galore-aesthetics.insideprofits.co.za/" target="_blank" rel="noopener">Visit website</a><button type="button">View screenshots</button></div>
+            <ul class="tags"><li>React</li><li>Online booking</li></ul>
+            <div class="links"><a class="btn" href="https://beauty-galore-aesthetics.insideprofits.co.za/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
           </div>
         </article>
 
@@ -521,49 +544,61 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <button class="art" type="button" aria-label="View Joseph AI screenshots">
             <img src="assets/images/portfolio/JosephAI.jpeg" alt="" loading="lazy"><img src="assets/images/portfolio/JosephAI3.jpeg" alt="" loading="lazy">
           </button>
-          <h3>Joseph AI</h3>
-          <p>Joseph AI is an AI-powered digital twin platform that helps organisations eliminate waste by giving them real-time visibility into their physical systems.</p>
-          <p class="tech">React, AI/ML, Node.js</p>
-          <div class="links"><a href="https://josephai.org/" target="_blank" rel="noopener">Visit website</a><button type="button">View screenshots</button></div>
+          <div>
+            <h3>Joseph AI</h3>
+            <p>Joseph AI is an AI-powered digital twin platform that helps organisations eliminate waste by giving them real-time visibility into their physical systems.</p>
+            <ul class="tags"><li>React</li><li>AI/ML</li><li>Node.js</li></ul>
+            <div class="links"><a class="btn" href="https://josephai.org/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
+          </div>
         </article>
 
         <article class="card" data-name="Openlinks" data-shots="Openlinks1.jpeg|Openlinks2.jpeg|Openlinks3.jpeg" data-note="Only the home page is open to the public.">
           <button class="art" type="button" aria-label="View Openlinks screenshots">
             <img src="assets/images/portfolio/Openlinks1.jpeg" alt="" loading="lazy"><img src="assets/images/portfolio/Openlinks3.jpeg" alt="" loading="lazy">
           </button>
-          <h3>Openlinks</h3>
-          <p>OpenLinks is a company that helps organisations scale operations through transparent, traceable, and accountable work delivery.</p>
-          <p class="tech">PHP, Laravel, JavaScript</p>
-          <div class="links"><a href="https://openlinks.co.za/" target="_blank" rel="noopener">Visit website</a><button type="button">View screenshots</button></div>
+          <div>
+            <h3>Openlinks</h3>
+            <p>OpenLinks is a company that helps organisations scale operations through transparent, traceable, and accountable work delivery.</p>
+            <ul class="tags"><li>PHP</li><li>Laravel</li><li>JavaScript</li></ul>
+            <div class="links"><a class="btn" href="https://openlinks.co.za/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
+          </div>
         </article>
 
         <article class="card" data-name="FarmYathu" data-shots="FarmYathu.jpeg|farmfront.png">
           <button class="art" type="button" aria-label="View FarmYathu screenshots">
             <img src="assets/images/portfolio/FarmYathu.jpeg" alt="" loading="lazy">
           </button>
-          <h3>FarmYathu</h3>
-          <p>FarmYathu is a virtual poultry farming platform that combines technology, agriculture, and investment to help individuals grow real value through farming without needing to own or manage a physical farm.</p>
-          <p class="tech">React, AI/ML, Django</p>
-          <div class="links"><a href="https://farmyathu.org/" target="_blank" rel="noopener">Visit website</a><button type="button">View screenshots</button></div>
+          <div>
+            <h3>FarmYathu</h3>
+            <p>FarmYathu is a virtual poultry farming platform that combines technology, agriculture, and investment to help individuals grow real value through farming without needing to own or manage a physical farm.</p>
+            <ul class="tags"><li>React</li><li>AI/ML</li><li>Django</li></ul>
+            <div class="links"><a class="btn" href="https://farmyathu.org/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
+          </div>
         </article>
 
         <article class="card" data-name="InsideProfits Analytics" data-shots="InsideProfits2.jpeg|InsideProftiyall.jpeg|InsideProfits3.jpeg">
           <button class="art" type="button" aria-label="View InsideProfits screenshots">
             <img src="assets/images/portfolio/InsideProfits2.jpeg" alt="" loading="lazy"><img src="assets/images/portfolio/InsideProftiyall.jpeg" alt="" loading="lazy">
           </button>
-          <h3>InsideProfits Analytics</h3>
-          <p>The analytics side of InsideProfits: dashboards that help organisations turn everyday business data into clear, actionable intelligence.</p>
-          <p class="tech">PHP, Laravel, Data visualization</p>
-          <div class="links"><a href="https://insideprofits.co.za/" target="_blank" rel="noopener">Visit website</a><button type="button">View screenshots</button></div>
+          <div>
+            <h3>InsideProfits Analytics</h3>
+            <p>The analytics side of InsideProfits: dashboards that help organisations turn everyday business data into clear, actionable intelligence.</p>
+            <ul class="tags"><li>PHP</li><li>Laravel</li><li>Data visualization</li></ul>
+            <div class="links"><a class="btn" href="https://insideprofits.co.za/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
+          </div>
         </article>
 
       </div>
 
-      <div class="top sub" id="websites">
-        <h2>Websites</h2>
-        <p>Websites I have built for companies.</p>
+      <div class="top sub websites" id="websites">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg></span>
+        <div>
+          <h2>Websites</h2>
+          <p>Websites I have built for companies.</p>
+        </div>
+        <p class="count">3 websites</p>
       </div>
-      <div class="grid">
+      <div class="grid websites">
 
         <article class="card wide" data-name="Tofaa" data-shots="Tofaa1.jpg|Tofaa2.jpg|Tofaa3.jpg">
           <button class="art" type="button" aria-label="View Tofaa screenshots">
@@ -572,8 +607,8 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <div>
             <h3>Tofaa</h3>
             <p>The company website for Tofaa, an African-led engineering company in Gqeberha. It presents their software platforms, smart hardware products and engineering services.</p>
-            <p class="tech">React, JavaScript</p>
-            <div class="links"><a href="https://tofaa.co.za/" target="_blank" rel="noopener">Visit website</a><button type="button">View screenshots</button></div>
+            <ul class="tags"><li>React</li><li>JavaScript</li></ul>
+            <div class="links"><a class="btn" href="https://tofaa.co.za/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
           </div>
         </article>
 
@@ -581,29 +616,37 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <button class="art" type="button" aria-label="View MPL Technologies screenshots">
             <img src="assets/images/portfolio/MPLTechnologies1.jpg" alt="" loading="lazy"><img src="assets/images/portfolio/MPLTechnologies2.jpg" alt="" loading="lazy">
           </button>
-          <h3>MPL Technologies</h3>
-          <p>The company website for MPL Technologies, an ICT provider that designs, supplies and supports networks, cloud, security and digital tools for businesses.</p>
-          <p class="tech">React, JavaScript</p>
-          <div class="links"><a href="https://www.mpltechnologies.co.za/" target="_blank" rel="noopener">Visit website</a><button type="button">View screenshots</button></div>
+          <div>
+            <h3>MPL Technologies</h3>
+            <p>The company website for MPL Technologies, an ICT provider that designs, supplies and supports networks, cloud, security and digital tools for businesses.</p>
+            <ul class="tags"><li>React</li><li>JavaScript</li></ul>
+            <div class="links"><a class="btn" href="https://www.mpltechnologies.co.za/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
+          </div>
         </article>
 
         <article class="card" data-name="Magnum Alarms" data-shots="MagnumAlarms1.jpg|MagnumAlarms2.jpg|MagnumAlarms3.jpg">
           <button class="art" type="button" aria-label="View Magnum Alarms screenshots">
             <img src="assets/images/portfolio/MagnumAlarms1.jpg" alt="" loading="lazy"><img src="assets/images/portfolio/MagnumAlarms2.jpg" alt="" loading="lazy">
           </button>
-          <h3>Magnum Alarms</h3>
-          <p>A website and online shop for a Port Elizabeth security company. Customers compare alarm systems, sign up for a monthly plan or buy outright, and request a free quote.</p>
-          <p class="tech">Next.js, React, Online shop</p>
-          <div class="links"><a href="https://magnum-web-lake.vercel.app/" target="_blank" rel="noopener">Visit website</a><button type="button">View screenshots</button></div>
+          <div>
+            <h3>Magnum Alarms</h3>
+            <p>A website and online shop for a Port Elizabeth security company. Customers compare alarm systems, sign up for a monthly plan or buy outright, and request a free quote.</p>
+            <ul class="tags"><li>Next.js</li><li>React</li><li>Online shop</li></ul>
+            <div class="links"><a class="btn" href="https://magnum-web-lake.vercel.app/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
+          </div>
         </article>
 
       </div>
 
-      <div class="top sub" id="games">
-        <h2>Game development</h2>
-        <p>Games I have built for the browser and for Android.</p>
+      <div class="top sub games" id="games">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 6.500h9a5 5 0 0 1 4.900 4l.9 4.600a2.600 2.600 0 0 1-4.500 2.200L16 15H8l-1.800 2.300a2.600 2.600 0 0 1-4.500-2.200l.9-4.600a5 5 0 0 1 4.900-4zM8 9v3.500M6.250 10.750h3.500M15.500 9.500v.01M17.500 12v.01"/></svg></span>
+        <div>
+          <h2>Game development</h2>
+          <p>Games I have built for the browser and for Android.</p>
+        </div>
+        <p class="count">3 games</p>
       </div>
-      <div class="grid">
+      <div class="grid games">
 
         <article class="card wide" data-name="GamesOnUs" data-shots="GamesOnUs1.jpg|GamesOnUs2.jpg|GamesOnUs3.jpg">
           <button class="art" type="button" aria-label="View GamesOnUs screenshots">
@@ -612,8 +655,8 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <div>
             <h3>GamesOnUs</h3>
             <p>A free website with more than 50 mini games. Swipe from one to the next and play puzzles, arcade, reflex and word games straight away, with no download or sign-up. Many are built in-house, alongside a selection from other creators.</p>
-            <p class="tech">React, JavaScript, Web games</p>
-            <div class="links"><a href="https://gamesonus.vercel.app/" target="_blank" rel="noopener">Play online</a><button type="button">View screenshots</button></div>
+            <ul class="tags"><li>React</li><li>JavaScript</li><li>Web games</li></ul>
+            <div class="links"><a class="btn" href="https://gamesonus.vercel.app/" target="_blank" rel="noopener">Play online</a><button class="btn ghost" type="button">Screenshots</button></div>
           </div>
         </article>
 
@@ -621,20 +664,24 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <button class="art" type="button" aria-label="View Ordinary Shapes screenshots">
             <img src="assets/images/portfolio/OrdinaryShapes1.jpg" alt="" loading="lazy"><img src="assets/images/portfolio/OrdinaryShapes3.jpg" alt="" loading="lazy">
           </button>
-          <h3>Ordinary Shapes</h3>
-          <p>A fun and challenging mobile game where you avoid obstacles by maneuvering a cube using simple tap controls.</p>
-          <p class="tech">Android Studio, JavaScript, Mobile</p>
-          <div class="links"><a href="assets/download/OrdinaryShapes.apk" download>Download for Android</a><button type="button">View screenshots</button></div>
+          <div>
+            <h3>Ordinary Shapes</h3>
+            <p>A fun and challenging mobile game where you avoid obstacles by maneuvering a cube using simple tap controls.</p>
+            <ul class="tags"><li>Android Studio</li><li>JavaScript</li><li>Mobile</li></ul>
+            <div class="links"><a class="btn" href="assets/download/OrdinaryShapes.apk" download>Download for Android</a><button class="btn ghost" type="button">Screenshots</button></div>
+          </div>
         </article>
 
         <article class="card" data-name="Blind Match" data-shots="BlindMatch1.jpg|BlindMatch2.jpg|BlindMatch3.jpg">
           <button class="art" type="button" aria-label="View Blind Match screenshots">
             <img src="assets/images/portfolio/BlindMatch1.jpg" alt="" loading="lazy"><img src="assets/images/portfolio/BlindMatch3.jpg" alt="" loading="lazy">
           </button>
-          <h3>Blind Match</h3>
-          <p>A memory-based game where you play tic-tac-toe in the dark, without knowing where your opponent places their piece.</p>
-          <p class="tech">Android Studio, JavaScript, Mobile</p>
-          <div class="links"><a href="assets/download/BlindMatch.apk" download>Download for Android</a><button type="button">View screenshots</button></div>
+          <div>
+            <h3>Blind Match</h3>
+            <p>A memory-based game where you play tic-tac-toe in the dark, without knowing where your opponent places their piece.</p>
+            <ul class="tags"><li>Android Studio</li><li>JavaScript</li><li>Mobile</li></ul>
+            <div class="links"><a class="btn" href="assets/download/BlindMatch.apk" download>Download for Android</a><button class="btn ghost" type="button">Screenshots</button></div>
+          </div>
         </article>
 
       </div>
