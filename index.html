@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,13 +14,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Phillip Sibanda, Full-Stack Developer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f1f2f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14161e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1f2f5">
 <link rel="canonical" href="https://phillipsibanda.insideprofits.co.za/">
 <link rel="icon" href="assets/logo/favicon.png">
 <script>
-  // Apply the saved theme before first paint. With none saved, the visitor's system setting decides.
-  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // The site opens in light mode. Anyone who switched to dark before gets dark again, applied before first paint.
+  try { if (localStorage.getItem('theme') === 'dark') { document.documentElement.dataset.theme = 'dark'; document.querySelector('meta[name=theme-color]').content = '#14161e'; } } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -535,7 +534,7 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <div>
             <h3>Beauty Galore Aesthetics</h3>
             <p>An online booking system for a beauty studio in Gqeberha. Clients browse services and prices, pick an open date and time, and send a booking request that the studio confirms on WhatsApp.</p>
-            <ul class="tags"><li>React</li><li>Online booking</li></ul>
+            <ul class="tags"><li>React</li><li>Tailwind CSS</li><li>PostgreSQL</li></ul>
             <div class="links"><a class="btn" href="https://beauty-galore-aesthetics.insideprofits.co.za/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
           </div>
         </article>
@@ -547,7 +546,7 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <div>
             <h3>Joseph AI</h3>
             <p>Joseph AI is an AI-powered digital twin platform that helps organisations eliminate waste by giving them real-time visibility into their physical systems.</p>
-            <ul class="tags"><li>React</li><li>AI/ML</li><li>Node.js</li></ul>
+            <ul class="tags"><li>React</li><li>Python</li><li>AI agents</li><li>PostgreSQL</li></ul>
             <div class="links"><a class="btn" href="https://josephai.org/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
           </div>
         </article>
@@ -559,7 +558,7 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <div>
             <h3>Openlinks</h3>
             <p>OpenLinks is a company that helps organisations scale operations through transparent, traceable, and accountable work delivery.</p>
-            <ul class="tags"><li>PHP</li><li>Laravel</li><li>JavaScript</li></ul>
+            <ul class="tags"><li>PHP</li><li>Laravel</li><li>React</li><li>MySQL</li></ul>
             <div class="links"><a class="btn" href="https://openlinks.co.za/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
           </div>
         </article>
@@ -571,7 +570,7 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
           <div>
             <h3>FarmYathu</h3>
             <p>FarmYathu is a virtual poultry farming platform that combines technology, agriculture, and investment to help individuals grow real value through farming without needing to own or manage a physical farm.</p>
-            <ul class="tags"><li>React</li><li>AI/ML</li><li>Django</li></ul>
+            <ul class="tags"><li>React</li><li>Django</li><li>AI agents</li><li>PostgreSQL</li></ul>
             <div class="links"><a class="btn" href="https://farmyathu.org/" target="_blank" rel="noopener">Visit website</a><button class="btn ghost" type="button">Screenshots</button></div>
           </div>
         </article>
@@ -888,8 +887,9 @@ dialog .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
 
   // Light / dark switch
   $('theme').addEventListener('click', () => {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const dark = root.dataset.theme === 'dark';
     const swap = () => { root.dataset.theme = dark ? 'light' : 'dark'; };
+    document.querySelector('meta[name=theme-color]').content = dark ? '#f1f2f5' : '#14161e';
     if (document.startViewTransition && !calm) document.startViewTransition(swap); else swap();
     try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
   });
